@@ -1,0 +1,36 @@
+<div class="ion-page" id="main-content">
+  <app-header></app-header>
+  <ion-content>
+    <ion-card>
+      <ion-card-header>
+        <a (click)="goBack()" class="back-button">
+          <ion-icon name="arrow-back" slot="start" class="interactive-icon"></ion-icon>
+        </a>
+        <div class="header-text">Formações Acadêmicas</div>
+      </ion-card-header>
+      <ion-card-content>
+        <ion-accordion-group>
+          <ion-accordion *ngFor="let formacaoAcademica of formacoesAcademicas">
+            <ion-item slot="header" color="success">
+              <ion-label class="ion-text-wrap">{{ formacaoAcademica.nivelFormacao }}</ion-label>
+            </ion-item>
+            <div class="ion-padding non-editable-background" slot="content"><ion-label><strong>Instituição: </strong></ion-label>{{ formacaoAcademica.instituicao }}</div>
+            <div class="ion-padding non-editable-background" slot="content"><ion-label><strong>Área: </strong></ion-label>{{ formacaoAcademica.areaFormacao }}</div>
+            <div class="ion-padding non-editable-background" slot="content"><ion-label><strong>Tipo: </strong></ion-label>{{ formacaoAcademica.tipoFormacao }}</div>
+            <div class="ion-padding non-editable-background" slot="content"><ion-label><strong>Situação: </strong></ion-label>{{ formacaoAcademica.situacaoFormacao }}</div>
+            <div class="ion-padding non-editable-background" slot="content"><ion-label><strong>Ano de formação: </strong></ion-label>{{ formacaoAcademica.anoFormacao }}</div>
+            <!-- <div class="ion-padding non-editable-background" slot="content"><ion-label><strong>Data Início Adicional: </strong></ion-label>{{ formacaoAcademica.dataInicioAdicional | date: 'dd/MM/yyyy' }}</div>
+            <div class="ion-padding non-editable-background" slot="content"><ion-label><strong>Data Fim Adicional: </strong></ion-label>{{ formacaoAcademica.dataFimAdicional | date: 'dd/MM/yyyy' }}</div>
+            <div class="ion-padding non-editable-background" slot="content"><ion-label><strong>Data Doe Adicional: </strong></ion-label>{{ formacaoAcademica.dataDoeAdicional | date: 'dd/MM/yyyy' }}</div>
+            <div class="ion-padding non-editable-background" slot="content"><ion-label><strong>Observações: </strong></ion-label>{{ formacaoAcademica.observacoes }}</div> -->
+          </ion-accordion>
+        </ion-accordion-group>
+      </ion-card-content>
+    </ion-card>
+    <ion-card color="light">
+      <ion-card-content>
+        <p> <ion-icon name="information-circle-outline"></ion-icon> Os dados cadastrais aqui apresentados são apenas para mera conferência e não podem ser editados. Apenas os e-mails e telefones podem ser alterados. Quaisquer incoerências nas demais informações devem ser imediatamente comunicadas ao RH para que sejam tomadas as devidas providências.</p>
+      </ion-card-content>
+    </ion-card>
+  </ion-content>
+</div>

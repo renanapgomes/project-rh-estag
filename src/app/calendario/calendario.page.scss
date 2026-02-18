@@ -1,0 +1,46 @@
+.modal{
+    --background: var(--ion-color-light);
+}
+
+.group{
+    background: #fff;
+    border-radius: 10px;
+    padding: 2px 8px 2px 8px;
+    margin-bottom: 20px;
+}
+
+
+ion-content, app-event-list, calendar {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+
+
+app-event-list {
+  margin-top: 10px; /* Ajuste conforme necessário */
+}
+
+/* calendario.page.scss */
+
+ion-content {
+  margin-top: 0; /* Ajuste conforme necessário */
+  margin-bottom: 0; /* Ajuste conforme necessário */
+}
+
+calendar {
+  margin-bottom: 0; /* Ajuste conforme necessário */
+}
+
+
+.week-event{
+    width: 100%;
+}
+
+
+@media only screen and (max-width: 600px) {
+  ion-content, app-event-list, calendar {
+    margin-top: 5px; 
+    margin-bottom: 5px; 
+  }
+}

@@ -1,0 +1,93 @@
+.toolbar-centered-title {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.toolbar-centered-title ion-title {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    font-weight: bold;
+    text-align: center;
+    font-size: 24px;
+    bottom: 14px;
+}
+
+ion-card-header {
+    position: relative;
+    font-weight: bold;
+    text-align: center;
+    font-size: 24px;
+}
+
+.header-text {
+    display: inline-block;
+    width: 100%;
+}
+
+.back-button {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    transform: translateY(-50%);
+    padding: 10px;
+}
+
+.interactive-icon:hover {
+    opacity: 0.7;
+    cursor: pointer;
+}
+
+ion-col {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    border: none;
+}
+
+ion-grid {
+    margin: 0;
+}
+
+@media (min-width: 768px) {
+    .mobile-view {
+        display: none;
+    }
+}
+
+@media (max-width: 767px) {
+    .desktop-view {
+        display: none;
+    }
+}
+
+ion-grid.grid-header-tabela-afastamento {
+    border: solid 1px #000;
+    background-color: #009632;
+    color: #fff;
+}
+
+ion-row.row-header-tabela-afastamento {
+    border: none;
+}
+
+.align-col-right {
+  display: flex; // Transforma a coluna em um contêiner flex
+  justify-content: flex-end; // Alinha os itens para o final (direita)
+  align-items: center; // Centraliza verticalmente (opcional, mas bom para altura)
+
+  // Opcional: Se você quer que o select ocupe menos espaço
+  ion-select {
+    width: fit-content; // Ajusta a largura ao conteúdo
+    max-width: 100%; // Garante que não exceda a largura da coluna
+  }
+}
+
+// Remova o style="text-align: right;" do HTML se usar esta abordagem
+// E ajuste o padding interno do ion-select se ainda houver espaço indesejado
+ion-select {
+  --padding-end: 0;
+  // Outros paddings podem ser ajustados conforme necessário
+}

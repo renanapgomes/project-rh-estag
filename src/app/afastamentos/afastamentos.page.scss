@@ -1,0 +1,132 @@
+ion-card-header {
+    position: relative;
+    font-weight: bold;
+    text-align: center;
+    font-size: 24px;
+}
+
+.back-button {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    transform: translateY(-50%);
+    padding: 10px;
+}
+
+.titulo-principal {
+    position: relative;
+    font-weight: bold;
+    text-align: center;
+    font-size: 24px;
+}
+
+.header-text {
+    display: inline-block;
+    width: 100%;
+}
+
+.toolbar-centered-title {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.toolbar-centered-title ion-title {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    font-weight: bold;
+    text-align: center;
+    font-size: 24px;
+    bottom: 14px;
+}
+
+.interactive-icon:hover {
+    opacity: 0.7;
+    cursor: pointer;
+}
+
+/* Estilos para telas maiores - Oculta o ion-fab */
+.mobile-fab {
+    display: none;
+}
+
+/* Media query para telas pequenas (mobile) */
+@media (max-width: 768px) {
+
+    /* Oculta o botão de requerimento */
+    .requerimento-button {
+        display: none;
+    }
+
+    /* Mostra o ion-fab */
+    .mobile-fab {
+        display: block;
+    }
+}
+
+ion-col {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    border: none;
+}
+
+ion-grid {
+    margin: 0;
+}
+
+ion-grid.grid-header-tabela-afastamento {
+    border: solid 1px #000;
+    background-color: #009632;
+    color: #fff;
+}
+
+ion-row.row-header-tabela-afastamento {
+    border: none;
+}
+
+@media print {
+    body * {
+        visibility: hidden;
+    }
+
+    #contentToExport,
+    #contentToExport * {
+        visibility: visible;
+    }
+
+    #contentToExport {
+        position: absolute;
+        left: 0;
+        top: 0;
+    }
+}
+
+
+@media (min-width: 768px) {
+    .mobile-view {
+        display: none;
+    }
+}
+
+@media (max-width: 767px) {
+    .desktop-view {
+        display: none;
+    }
+}
+
+.center-button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+}
+
+.center-button ion-button{
+    margin:auto;
+    padding-top: 10px;
+    padding-bottom: 10px;
+}
+

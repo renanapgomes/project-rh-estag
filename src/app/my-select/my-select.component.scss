@@ -1,0 +1,40 @@
+.custom-select {
+    position: relative;
+  }
+  
+  .custom-label {
+    font-weight: bold;
+    display: block;
+  }
+  
+  .custom-select select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background-color: white; /* Altere para a cor desejada */
+    color: #333; /* Altere para a cor do texto desejada */
+    cursor: pointer;
+  }
+  
+  .custom-select select:focus {
+    outline: none;
+    border-color: #007bff; /* Altere para a cor desejada quando o select estiver em foco */
+  }
+  
+  /* Estilizando as opções do dropdown */
+  .custom-select select option {
+    background-color: white; /* Altere para a cor desejada */
+    color: #333; /* Altere para a cor do texto desejada */
+  }
+
+  .custom-col {
+    margin-bottom: 10px; /* Espaçamento entre os itens */
+  }
+  
+  @media screen and (max-width: 767px) {
+    .custom-col {
+      margin-bottom: 0; /* Reduzir espaçamento em dispositivos móveis */
+    }
+  }
+  

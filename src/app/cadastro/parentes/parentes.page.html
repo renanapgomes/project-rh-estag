@@ -1,0 +1,30 @@
+<div class="ion-page" id="main-content">
+  <app-header></app-header>
+  <ion-content>
+    <ion-card>
+      <ion-card-header>
+        <a (click)="goBack()" class="back-button">
+          <ion-icon name="arrow-back" slot="start" class="interactive-icon"></ion-icon>
+        </a>
+        <div class="header-text">Parentes</div>
+      </ion-card-header>
+      <ion-card-content>
+        <ion-accordion-group>
+          <ion-accordion *ngFor="let parente of parentes">
+            <ion-item slot="header" color="success">
+              <ion-label class="ion-text-wrap">{{ parente.nome }}</ion-label>
+            </ion-item>
+            <div class="ion-padding non-editable-background" slot="content"><ion-label><strong>Nascimento: </strong></ion-label>{{ parente.nascimento | date: 'dd/MM/yyyy' }}</div>
+            <div class="ion-padding non-editable-background" slot="content"><ion-label><strong>Parentesco: </strong></ion-label>{{ parente.parentesco }}</div>
+            <div class="ion-padding non-editable-background" slot="content"><ion-label><strong>Dedutível: </strong></ion-label>{{ parente.getDedutivelAsString() }}</div>
+          </ion-accordion>
+        </ion-accordion-group>
+      </ion-card-content>
+    </ion-card>
+    <ion-card color="light">
+      <ion-card-content>
+        <p> <ion-icon name="information-circle-outline"></ion-icon> Os dados cadastrais aqui apresentados são apenas para mera conferência e não podem ser editados. Apenas os e-mails e telefones podem ser alterados. Quaisquer incoerências nas demais informações devem ser imediatamente comunicadas ao RH para que sejam tomadas as devidas providências.</p>
+      </ion-card-content>
+    </ion-card>
+  </ion-content>
+</div>

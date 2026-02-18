@@ -1,0 +1,69 @@
+<div class="ion-page" id="main-content">
+  <app-header></app-header>
+  <ion-content class="ion-no-padding">
+    <ion-header>
+      <ion-toolbar color="light">
+        <ion-title class="ion-text-center">Calendário</ion-title>
+      </ion-toolbar>
+    </ion-header>
+
+    <!-- Segment para escolher o modo do calendário -->
+    <ion-segment [(ngModel)]="calendar.mode" (ngModelChange)="onModeChange($event, calendar.mode)">
+      <ion-segment-button value="month">Mês</ion-segment-button>
+      <ion-segment-button value="week">Semana</ion-segment-button>
+      <ion-segment-button value="day">Dia</ion-segment-button>
+    </ion-segment>
+    <!-- Navegação do calendário -->
+    <ion-grid class="ion-justify-content-center">
+      <ion-row>
+        <ion-col size="2">
+          <ion-button fill="clear" (click)="calendarBack()">
+            <ion-icon name="arrow-back" slot="icon-only" color="success"></ion-icon>
+          </ion-button>
+        </ion-col>
+        <ion-col size="8">
+          <h2 class="ion-text-center">{{ viewTitle }}</h2>
+        </ion-col>
+        <ion-col size="2">
+          <ion-button fill="clear" (click)="calendarForward()">
+            <ion-icon name="arrow-forward" slot="icon-only" color="success"></ion-icon>
+          </ion-button>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+    
+    <!-- Calendário -->
+    <ion-grid>
+      <ion-row>
+        <ion-col>
+          <!-- Calendário -->
+          <calendar #myCal [eventSource]="eventSource" [calendarMode]="calendar.mode"
+            (onTitleChanged)="viewTitle = $event" [startingDayWeek]="1" [startHour]="0" [endHour]="20"
+            [formatWeekTitle]="calendar.formatWeekTitle" (onCurrentDateChanged)="onCurrentDateChanged($event)"
+            [noEventsLabel]="calendar.noEventsLabel" [allDayLabel]="calendar.allDayLabel"
+            [lockSwipes]="true">
+          </calendar>
+        </ion-col>
+      </ion-row>
+
+      <ion-row>
+        <ion-col>
+          <!-- Lista de eventos -->
+          <app-event-list [events]="filteredEvents"></app-event-list>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+
+
+
+
+
+
+    <!-- Botão "Hoje" -->
+    <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+      <!-- Lista de eventos -->
+
+      <ion-fab-button color="light" (click)="setToday()">Hoje</ion-fab-button>
+    </ion-fab>
+  </ion-content>
+</div>

@@ -1,0 +1,49 @@
+@media (max-width: 768px) {
+  ion-img {
+    max-width: 80%;
+    height: auto;
+  }
+}
+
+@media (min-width: 768px) {
+  ion-img {
+    max-width: 50%;
+    height: auto;
+  }
+}
+
+.image-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 60%;
+}
+
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.login-button {
+  padding: 10px 20px;
+  font-size: 16px;
+  background-color: #007bff;
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.login-button:hover {
+  background-color: #0056b3;
+}
+
+ion-item {
+  transition: 0.3s ;
+}
+
+ion-item:hover {
+  --background: rgb(173, 230, 176) ;
+}

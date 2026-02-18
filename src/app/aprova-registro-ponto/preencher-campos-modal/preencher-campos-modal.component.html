@@ -1,0 +1,78 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Preencha os Campos</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="cancelar()">Cancelar</ion-button>
+      <ion-button (click)="confirmar()" [strong]="true">Confirmar</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-card>
+    <ion-card-content>
+      <ion-grid class="grid-header-tabela-afastamento desktop-view">
+        <ion-row class="row-header-tabela-afastamento">
+          <ion-col size="1">
+            <ion-label>Data / Dia</ion-label>
+          </ion-col>
+          <ion-col size="1.5">
+            <ion-label>Horário Entrada</ion-label>
+          </ion-col>
+          <ion-col size="1.5">
+            <ion-label>Horário Saída</ion-label>
+          </ion-col>
+          <ion-col>
+            <ion-label>Tipo de Ocorrência</ion-label>
+          </ion-col>
+          <ion-col size="1.5">
+            <ion-label>Modalidade</ion-label>
+          </ion-col>
+          <ion-col size="1">
+            <ion-label>Situação</ion-label>
+          </ion-col>
+          <ion-col >
+            <ion-label>Justificativa</ion-label>
+          </ion-col>
+        </ion-row>
+        <ion-row >
+                <ion-col size="1">
+                  <ion-label *ngIf="dia.dia < 10">0{{ dia.dia }}, {{dia.diaDaSemana}}</ion-label>
+                  <ion-label *ngIf="dia.dia >= 10">{{ dia.dia }}, {{dia.diaDaSemana}}</ion-label>
+                </ion-col>
+                <ion-col size="1.5">
+                  <ion-input type="time" fill="outline" [(ngModel)]="dia.horaEntrada" (ngModelChange)="validarHorario(dia)"
+                    ></ion-input>
+                </ion-col>
+                <ion-col size="1.5">
+                  <ion-input type="time" fill="outline" [(ngModel)]="dia.horaSaida" (ngModelChange)="validarHorario(dia)"
+                    ></ion-input>
+                </ion-col>
+                <ion-col>
+                  <ion-input [(ngModel)]="dia.observacao" label-placement="stacked"
+                    fill="outline" type="text" [value]="dia.observacao" maxlength="400" ></ion-input>
+                </ion-col>
+                <ion-col size="1.5" >
+                  <ion-select
+                    interface="popover"
+                    placeholder="Selecione"
+                    [(ngModel)]="dia.modeloTrabalho"
+                    >
+                    <ion-select-option value="P">Presencial</ion-select-option>
+                    <ion-select-option value="R">Remoto</ion-select-option>
+                  </ion-select>
+                </ion-col>                                           
+                <ion-col size="1">
+                  <ion-input type="text" [(ngModel)]="dia.situacao" [readonly]="true"
+                    ></ion-input>
+                </ion-col>
+                <ion-col >
+                  <ion-input  [(ngModel)]="dia.justificativa" label-placement="stacked"
+                    fill="outline" type="text" [value]="dia.justificativa" maxlength="400"
+                    ></ion-input>
+                </ion-col>
+              </ion-row>
+      </ion-grid>
+    </ion-card-content>
+  </ion-card>
+</ion-content>

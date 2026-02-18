@@ -1,0 +1,18 @@
+<ion-header translucent>
+  <ion-toolbar color="success">
+    <ion-title>Anexar documento</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="dismissModal()">Fechar</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <form (submit)="anexarDocumento()">
+    <ion-item>
+      <ion-label position="stacked">Selecione o Documento</ion-label>
+      <input type="file" accept="application/pdf" (change)="onFileSelected($event)">
+    </ion-item>
+    <ion-button expand="full" type="submit" [disabled]="!selectedFile">Anexar</ion-button>
+  </form>
+</ion-content>

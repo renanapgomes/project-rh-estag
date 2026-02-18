@@ -1,0 +1,105 @@
+.toolbar-centered-title {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.toolbar-centered-title ion-title {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    font-weight: bold;
+    text-align: center;
+    font-size: 24px;
+    bottom: 14px;
+}
+
+ion-card-header {
+    position: relative;
+    font-weight: bold;
+    text-align: center;
+    font-size: 24px;
+}
+
+.header-text {
+    display: inline-block;
+    width: 100%;
+}
+
+.back-button {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    transform: translateY(-50%);
+    padding: 10px;
+}
+
+.interactive-icon:hover {
+    opacity: 0.7;
+    cursor: pointer;
+}
+
+ion-col {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    border: none;
+}
+
+ion-grid {
+    margin: 0;
+}
+
+@media (min-width: 768px) {
+    .mobile-view {
+        display: none;
+    }
+}
+
+@media (max-width: 767px) {
+    .desktop-view {
+        display: none;
+    }
+}
+
+ion-grid.grid-header-tabela-afastamento {
+    border: solid 1px #000;
+    background-color: #009632;
+    color: #fff;
+}
+
+ion-row.row-header-tabela-afastamento {
+    border: none;
+}
+
+// Alvo o ion-item quando o ion-select dentro dele está desabilitado
+ion-item .item-select-disabled {
+  // Ajusta a opacidade do item (o contêiner do select)
+  --opacity: 1; // 1 significa opacidade total, não claro
+  opacity: 1; // Garante a opacidade no elemento raiz
+}
+
+// Alvo o próprio ion-select quando desabilitado
+ion-select.select-disabled {
+  --opacity: 1; // 1 significa opacidade total
+  opacity: 1; // Garante a opacidade no elemento raiz
+
+  // Opcional: Se a cor do texto também estiver clara
+  color: var(--ion-color-step-850, #262626); // Cor de texto normal ou customizada
+}
+
+// Para o texto da label se ela também estiver clara (com position="floating" ou "stacked")
+ion-item.item-select-disabled ion-label {
+  --opacity: 1;
+  opacity: 1;
+  color: var(--ion-color-step-850, #262626); // Cor de texto normal ou customizada
+}
+
+// Se o select estiver com preenchimento (fill="outline" ou fill="solid")
+ion-select[disabled][fill="outline"] {
+    --border-color: var(--ion-color-medium-shade); // Ou a cor que você quiser para a borda
+}
+ion-select[disabled][fill="solid"] {
+    --background: var(--ion-color-light-shade); // Ou a cor que você quiser para o fundo
+}

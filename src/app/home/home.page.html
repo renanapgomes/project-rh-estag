@@ -1,0 +1,18 @@
+<div class="ion-page" id="main-content">
+    <app-header></app-header>
+        <!-- Barra de Notificação -->
+  <div class="notification-bar" *ngIf="notifications.length > 0">
+    <ion-icon name="warning-outline" slot="start"></ion-icon>
+    <div class="notification-content" *ngFor="let notificacao of notifications">
+      <span class="notification-item" (click)="abrirNotificacao(notificacao)">
+        {{ notificacao.mensagem }}
+      </span>
+    </div>
+  </div>
+  <ion-content>
+    <div class="image-container">
+      <ion-img src="assets/logo.svg"
+        alt="Logo"></ion-img>
+    </div>
+  </ion-content>
+</div>

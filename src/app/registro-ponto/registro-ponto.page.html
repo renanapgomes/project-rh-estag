@@ -1,0 +1,225 @@
+<div class="ion-page" id="main-content">
+    <app-header></app-header>
+  <ion-content>
+    <ion-card>
+      <ion-card-header>
+        <a (click)="goBack()" class="back-button">
+          <ion-icon name="arrow-back" slot="start" class="interactive-icon"></ion-icon>
+        </a>
+        <div class="header-text">Folha de Ponto - Detalhada</div>
+      </ion-card-header>
+
+      <ion-card-content>
+        <div class="desktop-view" *ngIf="dadosCarregados">
+          <ion-grid>
+            <ion-row>
+              <ion-col size="8">
+                <ion-input color="light" fill="outline" labelPlacement="stacked"
+                  label="Nome completo" [readonly]="true" [value]="dadosCracha.nome"></ion-input>
+              </ion-col>
+              <ion-col>
+                <ion-input color="light" fill="outline" labelPlacement="stacked"
+                  label="Documento RG" [readonly]="true" [value]="dadosCracha.rg"></ion-input>
+              </ion-col>
+              <ion-col>
+                <ion-input color="light" fill="outline" labelPlacement="stacked"
+                  label="Cargo / Função" [readonly]="true" [value]="dadosCracha.cargo"></ion-input>
+              </ion-col>
+            </ion-row>
+          </ion-grid>
+        </div>
+
+        <div class="mobile-view" *ngIf="dadosCarregados">
+          <ion-item>
+            <ion-input labelPlacement="stacked" label="Nome completo:"
+              [readonly]="true" [value]="dadosCracha.nome"></ion-input>
+          </ion-item>
+          <ion-item>
+            <ion-input labelPlacement="stacked" label="Documento RG:"
+              [readonly]="true" [value]="dadosCracha.rg"></ion-input>
+          </ion-item>
+          <ion-item>
+            <ion-input labelPlacement="stacked" label="Cargo / Função:"
+              [readonly]="true" [value]="dadosCracha.cargo"></ion-input>
+          </ion-item>
+        </div>
+
+        <ion-card>
+          <ion-card-header>
+            <ion-grid>
+              <ion-row>
+                <ion-col size="2">
+                  <ion-button (click)="calendarBack()" fill="clear">
+                    <ion-icon name="arrow-back" slot="icon-only"></ion-icon>
+                  </ion-button>
+                </ion-col>
+                <ion-col size="8">
+                  <ion-label class="header-text">{{ mesAtual }} / {{ anoAtual }}</ion-label>
+                </ion-col>
+                <ion-col size="2">
+                  <ion-button (click)="calendarForward()" fill="clear">
+                    <ion-icon name="arrow-forward" slot="icon-only"></ion-icon>
+                  </ion-button>
+                </ion-col>
+              </ion-row>
+            </ion-grid>
+          </ion-card-header>
+
+          
+          
+            <ion-grid class="grid-header-tabela-afastamento desktop-view">
+              <ion-row class="row-header-tabela-afastamento">
+                <ion-col size="1"><ion-label>Data / Dia</ion-label></ion-col>
+                <ion-col size="1.5"><ion-label>Horário Entrada</ion-label></ion-col>
+                <ion-col size="1.5"><ion-label>Horário Saída</ion-label></ion-col>
+                <ion-col size="2"><ion-label>Tipo de Ocorrência</ion-label></ion-col>
+                <ion-col size="1"><ion-label>Modalidade</ion-label></ion-col>
+                <ion-col size="1"><ion-label>Situação</ion-label></ion-col>
+                <ion-col size="2"><ion-label>Justificativa</ion-label></ion-col>
+                <ion-col size="1"><ion-label>Incluir Registro</ion-label></ion-col>
+                <ion-col size="1"><ion-label>Limpar Registro</ion-label></ion-col>
+              </ion-row>
+            </ion-grid>
+
+<ion-card-content class="tabela-scroll">
+<ion-grid class="desktop-view" *ngIf="dadosCarregados">
+  <ion-row *ngFor="let dia of diasDoMes" (click)="dia.desabilitado ? mostrarMensagemCampoDesabilitado(dia) : null">
+    <ion-col size="1">
+      <ion-label>{{ dia.dia < 10 ? '0' + dia.dia : dia.dia }}, {{ dia.diaDaSemana }}</ion-label>
+    </ion-col>
+
+    <ion-col size="1.5">
+      <ion-input type="time" fill="outline" [(ngModel)]="dia.horaEntrada"
+        (ngModelChange)="validarHorario(dia) && verificarCamposESalvar(dia)"
+        [disabled]="dia.desabilitado || horarioDesabilitado(dia)"
+        [ngClass]="{'horario-invalido': dia.destacarHorario}">
+      </ion-input>
+    </ion-col>
+
+    <ion-col size="1.5">
+      <ion-input type="time" fill="outline" [(ngModel)]="dia.horaSaida"
+        (ngModelChange)="validarHorario(dia) && verificarCamposESalvar(dia)"
+        [disabled]="dia.desabilitado || horarioDesabilitado(dia)"
+        [ngClass]="{'horario-invalido': dia.destacarHorario}">
+      </ion-input>
+    </ion-col>
+
+    <ion-col size="2">
+      <!-- <ion-input label="Tipo de Ocorrência:" [(ngModel)]="dia.observacao" label-placement="stacked"
+        fill="outline" type="text" maxlength="400"
+        [disabled]="dia.desabilitado"
+        (ionBlur)="verificarMudancaEOcorrencia(dia)"> -->
+        <ion-input label="Tipo de Ocorrência:" [(ngModel)]="dia.observacao" label-placement="stacked"
+          fill="outline" type="text" maxlength="400"
+          [disabled]="campoOcorrenciaDesabilitado(dia)"
+          (ionBlur)="verificarMudancaEOcorrencia(dia)">
+        </ion-input>
+
+    </ion-col>
+
+    <ion-col size="1">
+      <ion-select interface="popover" placeholder="Selecione" [(ngModel)]="dia.modeloTrabalho"
+        [disabled]="dia.desabilitado || dia.situacao === 'Homologado' || (dia.modeloTrabalho === 'R' && dia.bloquearModalidade)">
+        <ion-select-option value="P">Presencial</ion-select-option>
+        <ion-select-option value="R">Remoto</ion-select-option>
+      </ion-select>
+    </ion-col>
+
+    <ion-col size="1">
+      <ion-input type="text" [(ngModel)]="dia.situacao" [readonly]="true" [disabled]="true"></ion-input>
+    </ion-col>
+
+    <ion-col>
+      <ion-input label="Justificativa:" [(ngModel)]="dia.justificativa" label-placement="stacked"
+        fill="outline" type="text" maxlength="400" [readonly]="true" [disabled]="true">
+      </ion-input>
+    </ion-col>
+
+    <ion-col size="1">
+      <ion-button color="success" 
+        (click)="verificarCamposESalvarIncluir(dia)" 
+        [disabled]="botaoIncluirDesabilitado(dia)"
+        title="Incluir registro">
+        <ion-icon name="add"></ion-icon>
+      </ion-button>
+    </ion-col>
+
+    <ion-col size="1">
+      <ion-button color="danger" 
+        (click)="removerPonto(dia.id)" 
+        [disabled]="botaoExcluirDesabilitado(dia)"
+        title="Deletar registro">
+        <ion-icon name="backspace"></ion-icon>
+      </ion-button>
+    </ion-col>
+  </ion-row>
+</ion-grid>
+
+<ion-accordion-group class="mobile-view" *ngIf="dadosCarregados">
+  <ion-accordion *ngFor="let dia of diasDoMes" (click)="dia.desabilitado ? mostrarMensagemCampoDesabilitado(dia) : null">
+    <ion-item slot="header" color="success">
+      <ion-label class="ion-text-wrap">{{ dia.dia < 10 ? '0' + dia.dia : dia.dia }}, {{ dia.diaDaSemana }}</ion-label>
+    </ion-item>
+    <ion-list slot="content">
+      <ion-item>
+        <ion-input type="time" labelPlacement="stacked" label="Horário Entrada" [(ngModel)]="dia.horaEntrada"
+          (ngModelChange)="validarHorario(dia) && verificarCamposESalvar(dia)"
+          [disabled]="dia.desabilitado || horarioDesabilitado(dia)">
+        </ion-input>
+      </ion-item>
+      <ion-item>
+        <ion-input type="time" labelPlacement="stacked" label="Horário Saída" [(ngModel)]="dia.horaSaida"
+          (ngModelChange)="validarHorario(dia) && verificarCamposESalvar(dia)"
+          [disabled]="dia.desabilitado || horarioDesabilitado(dia)">
+        </ion-input>
+      </ion-item>
+      <!-- <ion-item>
+        <ion-input label="Tipo Ocorrência:" [(ngModel)]="dia.observacao" label-placement="stacked"
+          type="text" maxlength="400"
+          [disabled]="dia.desabilitado"
+          (ionBlur)="verificarMudancaEOcorrencia(dia)">
+        </ion-input>
+      </ion-item> -->
+      <ion-item>
+        <ion-input label="Tipo Ocorrência:" [(ngModel)]="dia.observacao" label-placement="stacked"
+          type="text" maxlength="400"
+          [disabled]="campoOcorrenciaDesabilitado(dia)"
+          (ionBlur)="verificarMudancaEOcorrencia(dia)">
+        </ion-input>
+      </ion-item>
+      
+      <ion-item>
+        <ion-label position="stacked">Modalidade</ion-label>
+        <ion-select interface="popover" placeholder="Selecione" [(ngModel)]="dia.modeloTrabalho"
+          (ionChange)="verificarCamposESalvar(dia)"
+          [disabled]="dia.desabilitado || dia.situacao === 'Homologado' || (dia.modeloTrabalho === 'R' && dia.bloquearModalidade)">
+          <ion-select-option value="P">Presencial</ion-select-option>
+          <ion-select-option value="R">Remoto</ion-select-option>
+        </ion-select>
+      </ion-item>
+      <ion-item>
+        <ion-input labelPlacement="stacked" label="Situação" type="text" [(ngModel)]="dia.situacao"
+          [readonly]="true" [disabled]="true"></ion-input>
+      </ion-item>
+      <ion-item>
+        <ion-input label="Justificativa:" [(ngModel)]="dia.justificativa" label-placement="stacked"
+          fill="outline" type="text" maxlength="400" [readonly]="true" [disabled]="true">
+        </ion-input>
+      </ion-item>
+      <ion-item>
+        <ion-button *ngIf="dia.id !== ''" color="danger" (click)="removerPonto(dia.id)"
+          [disabled]="botaoExcluirDesabilitado(dia)">
+          <ion-icon name="backspace"></ion-icon>
+        </ion-button>
+      </ion-item>
+    </ion-list>
+  </ion-accordion>
+</ion-accordion-group>
+        </ion-card-content>
+      </ion-card>
+    </ion-card-content>
+  </ion-card>
+</ion-content>
+</div>
+
+

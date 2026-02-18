@@ -1,0 +1,21 @@
+<ion-header>
+  <ion-toolbar color="success">
+     <ion-buttons slot="start">
+        <ion-menu-button></ion-menu-button>
+      </ion-buttons>
+    <div class="usuario-info" *ngIf="dadosCracha?.nome">
+      <ion-icon class="usuario-icon" name="person-circle-outline"></ion-icon>
+      <ion-label class="usuario-label">{{ dadosCracha.nome | slice:0:30 }}</ion-label>
+    </div>
+    <div class="toolbar-centered-title">
+      <ion-title>MeuRH Estágio</ion-title>
+    </div>
+    <ion-buttons slot="end">
+        <ion-col size="2">
+          <ion-button fill="clear" (click)="abrirNotificacoes()">
+            <ion-icon name="notifications-outline"></ion-icon>
+          </ion-button>
+        </ion-col>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>

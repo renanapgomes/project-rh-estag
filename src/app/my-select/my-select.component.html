@@ -1,0 +1,6 @@
+<div>
+  <label>{{ label }}</label>
+  <select [(ngModel)]="selectedOption" (change)="onSelectedOptionChange()">
+    <option *ngFor="let option of options" [value]="option">{{ option }}</option>
+  </select>
+</div>

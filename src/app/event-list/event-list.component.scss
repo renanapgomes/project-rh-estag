@@ -1,0 +1,14 @@
+ion-list ion-item {
+  border-bottom: 1px solid var(--ion-color-light); /* Linha divisória entre os eventos */
+}
+
+.header-row {
+  font-weight: bold;
+  border-bottom: 2px solid var(--ion-color-primary); /* Linha mais destacada para o cabeçalho */
+}
+
+ion-col {
+  padding: 10px;
+}
+
+/* Adicione estilos adicionais conforme necessário para personalizar a aparência */

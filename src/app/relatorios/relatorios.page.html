@@ -1,0 +1,39 @@
+<div class="ion-page" id="main-content">
+  <app-header></app-header>
+  <ion-content>
+    <ion-card color="light">
+      <ion-card-content>
+        <p class="ion-text-center">
+          <ion-icon name="information-circle-outline"></ion-icon>
+          O informe de atividade está disponível a partir do dia 15 de janeiro, e os informes de rendimentos, diárias e
+          pensões a partir do dia 1 de março.
+        </p>
+      </ion-card-content>
+    </ion-card>
+    <ion-card>
+      <ion-toolbar class="small-toolbar" color="success">
+        <ion-title class="ion-text-center">Holerite</ion-title>
+      </ion-toolbar>
+      <div class="custom-center combo-boxes fixed-size-card">
+          <ion-select label="Ano:" label-placement="floating" color="success" placeholder="Selecione o Ano" [(ngModel)]="selectedAno"
+            [disabled]="!anosDisponiveis.length" (ionChange)="onAnoChange()">
+            <ion-select-option *ngFor="let ano of anosDisponiveis">{{ ano }}</ion-select-option>
+          </ion-select>
+        
+          <ion-select  label="Mês:" label-placement="floating" color="success" placeholder="Selecione o Mês" [(ngModel)]="selectedMes"
+            [disabled]="!mesesDisponiveis.length">
+            <ion-select-option *ngFor="let mes of mesesDisponiveis">{{ mes }}</ion-select-option>
+          </ion-select>
+        <div *ngIf="errorMensagem" class="error-message">
+          {{ errorMensagem }}
+        </div>
+      </div>
+      <div class="combo-boxes ion-text-center">
+        <ion-button expand="full" color="warning" class="orange-buttons" (click)="visualizarPDF()">Ver
+          Holerite</ion-button>
+        <ion-button expand="full" color="warning" class="orange-buttons" (click)="downloadPDF()">Baixar
+          Holerite</ion-button>
+      </div>
+    </ion-card>
+  </ion-content>
+</div>

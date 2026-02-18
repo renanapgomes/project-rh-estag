@@ -1,0 +1,118 @@
+<div class="ion-page" id="main-content">
+ <app-header></app-header>
+
+  <ion-content>
+    <ion-card>
+      <ion-card-header>
+        <a (click)="goBack()" class="back-button">
+          <ion-icon name="arrow-back" slot="start" class="interactive-icon"></ion-icon>
+        </a>
+        <div class="header-text">Telefones</div>
+      </ion-card-header>
+    </ion-card>
+
+    <ion-card>
+      <form [formGroup]="telefonesForm">
+        <div formArrayName="telefones">
+          <div *ngFor="let grupoTelefone of telefonesArray.controls; let i = index"
+               [formGroupName]="i">
+            <ion-card-content>
+              <ion-card>
+
+                <ion-item *ngIf="telefones[i].tipo?.toLowerCase() === 'emergência'">
+                  <ion-label color="danger">
+                    <ion-icon name="alert-circle-outline" slot="start"></ion-icon>
+                    <strong>Contato de Emergência</strong>
+                  </ion-label>
+                </ion-item>
+
+                <ion-item>
+                  <ion-label position="floating">
+                    <strong>Principal: </strong>
+                    <ion-text color="danger">(Não editável)</ion-text>
+                  </ion-label>
+                  <ion-input formControlName="principal"
+                             placeholder="{{ telefones[i].principal }}"
+                             [readonly]="true"></ion-input>
+                </ion-item>
+
+                <ion-item>
+                  <ion-label position="floating">
+                    <strong>Tipo: </strong>
+                    <ion-text color="danger">(Não editável)</ion-text>
+                  </ion-label>
+                  <ion-input formControlName="tipo"
+                             value="{{ telefones[i].tipo }}"
+                             [readonly]="true"></ion-input>
+                </ion-item>
+
+                <!-- <ion-item *ngIf="telefones[i].tipo?.toLowerCase() === 'emergência'">
+                  <ion-input
+                    formControlName="contatoEmergencia"
+                    labelPlacement="floating"
+                    placeholder="Nome do contato"
+                    [readonly]="true">
+                    <div slot="label">
+                      <strong>Contato: </strong>
+                    </div>
+                  </ion-input>
+                </ion-item> -->
+
+                <ion-item>
+                  <ion-input required
+                             [maxlength]="4"
+                             appMaskDdd
+                             placeholder="(00)"
+                             formControlName="ddiDdd"
+                             labelPlacement="floating"
+                             value="{{ telefones[i].ddiDdd }}">
+                    <div slot="label">
+                      <strong>DDD: </strong>
+                      <ion-text color="danger"
+                                *ngIf="grupoTelefone.get('ddiDdd')?.errors?.['required']">
+                        Informação obrigatória.
+                      </ion-text>
+                      <ion-text color="danger"
+                                *ngIf="grupoTelefone.get('ddiDdd')?.errors?.['minlength']">
+                        DDD deve ter no mínimo 2 dígitos.
+                      </ion-text>
+                    </div>
+                  </ion-input>
+                </ion-item>
+
+                <ion-item>
+                  <ion-input required
+                             [maxlength]="10"
+                             appMaskTelefone
+                             placeholder="00000-0000"
+                             formControlName="numero"
+                             labelPlacement="floating"
+                             value="{{ telefones[i].numero }}">
+                    <div slot="label">
+                      <strong>Número: </strong>
+                      <ion-text color="danger"
+                                *ngIf="grupoTelefone.get('numero')?.errors?.['required']">
+                        Informação obrigatória.
+                      </ion-text>
+                      <ion-text color="danger"
+                                *ngIf="grupoTelefone.get('numero')?.errors?.['minlength']">
+                        Número de telefone deve ter no mínimo 8 dígitos.
+                      </ion-text>
+                    </div>
+                  </ion-input>
+                </ion-item>
+
+                <ion-button style="margin: 2%;" expand="block"
+                            (click)="confirmarAtualizacao(grupoTelefone.value, i)">
+                  Salvar
+                  <ion-icon name="checkmark-circle"
+                            *ngIf="telefones[i]?.atualizacaoBemSucedida"></ion-icon>
+                </ion-button>
+              </ion-card>
+            </ion-card-content>
+          </div>
+        </div>
+      </form>
+    </ion-card>
+  </ion-content>
+</div>

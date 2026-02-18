@@ -1,0 +1,27 @@
+<div class="ion-page" id="main-content">
+  <app-header></app-header>
+
+  <ion-content fullscreen class="ion-text-center">
+    <!-- <div class="cracha-container">
+      <ion-img [src]="fotoCrachaUrl" alt="Foto" class="foto-cracha"></ion-img>
+      <div class="dados-cracha">
+        <p class="cargo">{{ dados.cargo }}</p>
+        <p class="nome">{{ dados.nome.toUpperCase() }}</p>
+        <p class="rg">{{ dados.rg }}</p>
+        <p class="data">{{ dados.data }}</p>
+      </div>
+    </div> -->
+
+    <div class="cracha-container">
+      <img src="assets/logo.svg" class="cracha-bg" alt="Crachá fundo" />
+      <ion-img [src]="fotoCrachaUrl" alt="Foto" class="foto-cracha"></ion-img>
+      <div class="dados-cracha">
+        <p class="cargo">{{ dados.cargo }}</p>
+        <p class="nome">{{ dados.nome.toUpperCase() }}</p>
+        <p class="rg">{{ dados.rg }}</p>
+        <p class="data">{{ dados.data }}</p>
+      </div>
+    </div>
+
+  </ion-content>
+</div>

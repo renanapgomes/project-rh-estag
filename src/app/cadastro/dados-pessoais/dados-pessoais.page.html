@@ -1,0 +1,64 @@
+<div class="ion-page" id="main-content">
+  <app-header></app-header>
+  <ion-content>
+    <ion-card>
+      <ion-card-header>
+        <a (click)="goBack()" class="back-button">
+          <ion-icon name="arrow-back" slot="start" class="interactive-icon"></ion-icon>
+        </a>
+        <div class="header-text">Dados Pessoais</div>
+      </ion-card-header>
+      <ion-card-content>
+
+        <div class="avatar-container">
+          <ion-avatar class="avatar">
+            <img [src]="dados.urlFoto || 'https://ionicframework.com/docs/img/demos/avatar.svg'"
+              alt="Foto do usuário" />
+          </ion-avatar>
+        </div>
+
+        <ion-item>
+          <ion-label><strong>Nome:</strong> {{ dados.nome }}</ion-label>
+        </ion-item>
+
+        <ion-item>
+          <ion-label><strong>Cônjuge:</strong> {{ dados.conjuge }}</ion-label>
+        </ion-item>
+
+        <ion-item>
+          <ion-label><strong>Pai:</strong> {{ dados.nomePai }}</ion-label>
+        </ion-item>
+
+        <ion-item>
+          <ion-label><strong>Mãe:</strong> {{ dados.nomeMae }}</ion-label>
+        </ion-item>
+
+        <ion-item>
+          <ion-label><strong>Estado civil:</strong> {{ dados.estadoCivil }}</ion-label>
+        </ion-item>
+
+        <ion-item>
+          <ion-label><strong>Sexo:</strong> {{ dados.sexo }}</ion-label>
+        </ion-item>
+
+        <ion-item>
+          <ion-label><strong>Identidade racial:</strong> {{ dados.identidadeRacial }}</ion-label>
+        </ion-item>
+
+        <ion-item>
+          <ion-label><strong>Data de nascimento:</strong> {{ dados.dataNascimento | date: 'dd/MM/yyyy' }}</ion-label>
+
+        </ion-item>
+        
+      </ion-card-content>
+    </ion-card>
+    <ion-card color="light">
+      <ion-card-content>
+        <p> <ion-icon name="information-circle-outline"></ion-icon> Os dados cadastrais aqui apresentados são apenas
+          para mera conferência e não podem ser editados. Apenas os e-mails e telefones podem ser alterados. Quaisquer
+          incoerências nas demais informações devem ser imediatamente comunicadas ao RH para que sejam tomadas as
+          devidas providências.</p>
+      </ion-card-content>
+    </ion-card>
+  </ion-content>
+</div>

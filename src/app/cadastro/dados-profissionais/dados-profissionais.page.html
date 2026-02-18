@@ -1,0 +1,32 @@
+<div class="ion-page" id="main-content">
+  <app-header></app-header>
+  <ion-content>
+    <ion-card>
+      <ion-card-header>
+        <a (click)="goBack()" class="back-button">
+          <ion-icon name="arrow-back" slot="start" class="interactive-icon"></ion-icon>
+        </a>
+        <div class="header-text">Dados Profissionais</div>
+      </ion-card-header>
+      <ion-card-content>
+      
+        <ion-item>
+          <ion-label><strong>Especialidade:</strong> {{ dados.tipoServidor }} {{ dados.especialidade }} </ion-label>
+        </ion-item>
+
+        <ion-item>
+          <ion-label><strong>Unidade:</strong> {{ dados.unidade }}</ion-label>
+        </ion-item>
+        <ion-item>
+          <ion-label><strong>Matrícula:</strong> {{ dados.matriculaESocial }}</ion-label>
+        </ion-item>
+
+      </ion-card-content>
+    </ion-card>
+    <ion-card color="light">
+      <ion-card-content>
+        <p> <ion-icon name="information-circle-outline"></ion-icon> Os dados cadastrais aqui apresentados são apenas para mera conferência e não podem ser editados. Apenas os e-mails e telefones podem ser alterados. Quaisquer incoerências nas demais informações devem ser imediatamente comunicadas ao RH para que sejam tomadas as devidas providências.</p>
+      </ion-card-content>
+    </ion-card>
+  </ion-content>
+</div>

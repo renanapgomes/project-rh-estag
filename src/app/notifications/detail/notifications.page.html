@@ -1,0 +1,83 @@
+<div class="ion-page" id="main-content">
+  <app-header></app-header>
+  <ion-content *ngIf="notificacao" class="ion-padding">
+    <div class="content-wrapper">
+      <ion-card *ngIf="notificacao.status !== 'RECONSIDERACAO'">
+        <ion-card-header>
+          <ion-buttons slot="start">
+            <ion-button (click)="voltarHome()" class="back-button">
+              <ion-icon name="arrow-back" slot="icon-only" class="interactive-icon"></ion-icon>
+            </ion-button>
+          </ion-buttons>
+          <ion-card-title>Informação</ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          <p class="info-text">
+            Informamos que o seu descredenciamento foi efetuado da instituição,
+            <span *ngIf="notificacao.status !== 'RECONSIDERACAO'">a partir de <b>{{ notificacao.dataExoneracao | date:'dd/MM/yyyy' }}</b></span>
+            em virtude de: <b>{{ notificacao.motivoDescredenciamento }}</b>.
+            <span *ngIf="notificacao.status !== 'RECONSIDERACAO'">Você tem até o dia <b>{{ notificacao.dataLimite | date:'dd/MM/yyyy' }}</b> para tomar ciência ou recorrer.</span>
+          </p>
+        </ion-card-content>
+      </ion-card>
+
+      <!-- Estado de Ação -->
+      <div *ngIf="notificacao.status === 'DESCREDENCIAMENTO'" class="action-section">
+        <ion-card>
+          <ion-card-header>
+            <ion-card-title>Justificativa</ion-card-title>
+          </ion-card-header>
+          <ion-card-content>
+            <ion-textarea
+              [(ngModel)]="justificativa"
+              placeholder="Digite sua justificativa aqui"
+              rows="4"
+              autoGrow="true"
+              class="justificativa-textarea"
+            ></ion-textarea>
+          </ion-card-content>
+        </ion-card>
+
+        <ion-grid>
+          <ion-row class="ion-justify-content-center">
+            <ion-col size="6">
+              <ion-button expand="block" color="success" (click)="tomarCiencia()">Tomar Ciência</ion-button>
+            </ion-col>
+            <ion-col size="6">
+              <ion-button expand="block" color="danger" (click)="abrirModalRecorrer()">Recorrer</ion-button>
+            </ion-col>
+          </ion-row>
+        </ion-grid>
+      </div>
+
+      <!-- Estado de Visualização -->
+      <div *ngIf="notificacao.status !== 'DESCREDENCIAMENTO'" class="view-section">
+        <ion-card>
+          <ion-card-header>
+            <ion-card-title>Justificativa do Estagiário</ion-card-title>
+          </ion-card-header>
+          <ion-card-content>
+            <p>{{ notificacao.justificativaEstagiario || '-' }}</p>
+          </ion-card-content>
+        </ion-card>
+
+        <ion-card *ngIf="notificacao.justificativaGestor">
+          <ion-card-header>
+            <ion-card-title>Resposta do Gestor</ion-card-title>
+          </ion-card-header>
+          <ion-card-content>
+            <p>{{ notificacao.justificativaGestor }}</p>
+          </ion-card-content>
+        </ion-card>
+
+        <ion-grid>
+          <ion-row class="ion-justify-content-center">
+            <ion-col size="6">
+              <ion-button expand="block" (click)="voltarHome()">Fechar</ion-button>
+            </ion-col>
+          </ion-row>
+        </ion-grid>
+      </div>
+    </div>
+  </ion-content>
+</div>

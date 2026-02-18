@@ -1,0 +1,11 @@
+ion-menu {
+  overflow: hidden !important;
+  }
+
+ion-item {
+    transition: 0.3s ;
+  }
+
+  ion-item:hover {
+    --background: rgb(173, 230, 176) ;
+  }

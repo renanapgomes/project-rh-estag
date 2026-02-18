@@ -1,0 +1,50 @@
+<div class="ion-page" id="main-content">
+    <app-header></app-header>
+  <ion-content>
+    <ion-card>
+      <ion-card-header>
+        <a (click)="goBack()" class="back-button">
+          <ion-icon name="arrow-back" slot="start" class="interactive-icon"></ion-icon>
+        </a>
+        <div class="header-text">Unidades de Serviço</div>
+      </ion-card-header>
+      <ion-card-content>
+        <ion-accordion-group>
+          <!-- <ion-accordion *ngFor="let unidade of unidadesServico; let i = index"> -->
+          <ion-accordion *ngFor="let unidade of unidadesServico; trackBy: trackByFn">
+            <ion-label class="ion-text-wrap">
+              {{ unidade.nome }} (ID: {{ unidade.id }})
+            </ion-label>
+
+            <ion-item slot="header" color="success">
+              <ion-label class="ion-text-wrap">{{ unidade.nome }}</ion-label>
+            </ion-item>
+            <div slot="content">
+              <div class="ion-padding non-editable-background linha-zebrada">
+                <ion-label><strong>Início: </strong></ion-label>{{ unidade.dataInicio | date: 'dd/MM/yyyy' }}
+              </div>
+              <div class="ion-padding non-editable-background linha-zebrada">
+                <ion-label><strong>Fim: </strong></ion-label>{{ unidade.dataFim | date: 'dd/MM/yyyy' }}
+              </div>
+              <div class="ion-padding non-editable-background linha-zebrada">
+                <ion-label><strong>Data DOE: </strong></ion-label>{{ unidade.dataDoe | date: 'dd/MM/yyyy' }}
+              </div>
+            </div>
+          </ion-accordion>
+        </ion-accordion-group>
+      </ion-card-content>
+    </ion-card>
+
+    <ion-card color="light">
+      <ion-card-content>
+        <p>
+          <ion-icon name="information-circle-outline"></ion-icon>
+          Os dados cadastrais aqui apresentados são apenas para mera conferência e não podem ser editados.
+          Apenas os e-mails e telefones podem ser alterados.
+          Quaisquer incoerências nas demais informações devem ser imediatamente comunicadas ao RH
+          para que sejam tomadas as devidas providências.
+        </p>
+      </ion-card-content>
+    </ion-card>
+  </ion-content>
+</div>

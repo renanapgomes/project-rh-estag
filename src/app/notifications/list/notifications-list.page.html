@@ -1,0 +1,32 @@
+<div class="ion-page" id="main-content">
+  <app-header></app-header>
+  <ion-content>
+    <ion-card>
+  <ion-card-header>
+    <a (click)="goBack()" class="back-button">
+      <ion-icon name="arrow-back" slot="start" class="interactive-icon"></ion-icon>
+    </a>
+    <div class="header-text">NOTIFICAÇÕES</div>
+  </ion-card-header>
+   <ion-list>
+    <ion-item *ngFor="let notificacao of notificacoes" (click)="abrirDetalheNotificacao(notificacao.idServidor)">
+      <ion-label [class.unread]="notificacao.lida === 0">
+        <h2>
+          <span *ngIf="notificacao.status !== 'RECONSIDERACAO'">{{ notificacao.dataExoneracao | date:'dd/MM/yyyy' }} - </span>
+          {{ notificacao.motivoDescredenciamento || 'Sem motivo informado' }}
+        </h2>
+        <p>
+          <span *ngIf="notificacao.status !== 'RECONSIDERACAO'">Prazo: {{ notificacao.dataLimite | date:'dd/MM/yyyy' }} | </span>
+          Status: {{ notificacao.status || 'Pendente' }} | 
+          Lida: {{ notificacao.lida === 0 ? 'Não lida' : 'Lida' }}
+        </p>
+      </ion-label>
+      <ion-badge *ngIf="notificacao.lida === 0" slot="end" color="primary">Não lida</ion-badge>
+    </ion-item>
+    <ion-item *ngIf="notificacoes.length === 0">
+      <ion-label>Nenhuma notificação disponível.</ion-label>
+    </ion-item>
+  </ion-list>
+  </ion-card>
+  </ion-content>
+</div>

@@ -1,0 +1,33 @@
+ion-card-header {
+    position: relative;
+    font-weight: bold;
+    text-align: center;
+    font-size: 24px;
+    /* Ajuste o valor conforme a sua preferência */
+}
+
+.back-button {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    transform: translateY(-50%);
+    padding: 10px;
+    /* Ajuste para dar um espaço ao redor do ícone */
+}
+
+.header-text {
+    display: inline-block;
+    width: 100%;
+}
+
+.interactive-icon:hover {
+    opacity: 0.7;
+    cursor: pointer;
+}
+
+.non-editable-background {
+    background-color: #f2f2f2;
+    border-bottom: 1px solid #ccc;
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+}

@@ -1,0 +1,52 @@
+<div class="ion-page" id="main-content">
+  <app-header></app-header>
+  <ion-content>
+    <ion-card>
+      <ion-card-header>
+        <a (click)="goBack()" class="back-button">
+          <ion-icon name="arrow-back" slot="start" class="interactive-icon"></ion-icon>
+        </a>
+        <div class="header-text">Cargos</div>
+      </ion-card-header>
+      <ion-card-content>
+        <ion-accordion-group>
+          <ion-accordion *ngFor="let cargo of cargos">
+            <ion-item slot="header" color="success">
+              <ion-label class="ion-text-wrap">{{ cargo.nome }}</ion-label>
+            </ion-item>
+            <!-- modalidade -->
+            <div class="ion-padding non-editable-background" slot="content">
+              <ion-label><strong>Modalidade: </strong></ion-label>{{ cargo.modalidadeTrabalho }}
+            </div>
+            <div class="ion-padding non-editable-background" slot="content"><ion-label><strong>Data início:
+                </strong></ion-label>{{ cargo.dataInicio | date: 'dd/MM/yyyy'}}</div>
+            <div class="ion-padding non-editable-background" slot="content"><ion-label><strong>Data término:
+                </strong></ion-label>{{ cargo.dataTermino | date: 'dd/MM/yyyy'}}</div>
+            <!-- <div class="ion-padding non-editable-background" slot="content"><ion-label><strong>Data nomeação:
+                </strong></ion-label>{{ cargo.dataNomeacao | date: 'dd/MM/yyyy'}}</div> -->
+            <div class="ion-padding non-editable-background" slot="content"><ion-label><strong>Data DOE Credenciamento:
+                </strong></ion-label>{{ cargo.dataNomeacaoDoe | date: 'dd/MM/yyyy'}}</div>
+            <!-- <div class="ion-padding non-editable-background" slot="content"><ion-label><strong>Data desocupação:
+                </strong></ion-label>{{ cargo.dataDesocupacao | date: 'dd/MM/yyyy'}}</div> -->
+            <div class="ion-padding non-editable-background" slot="content"><ion-label><strong>Data DOE Descredenciamento:
+                </strong></ion-label>{{ cargo.dataDesocupacaoDoe | date: 'dd/MM/yyyy'}}</div>
+            <!-- <div class="ion-padding non-editable-background" slot="content"><ion-label><strong>Posse:
+                </strong></ion-label>{{ cargo.dataPosse | date: 'dd/MM/yyyy'}}</div> -->
+            <!-- <div class="ion-padding non-editable-background" slot="content"><ion-label><strong>Dispositivo legal:
+                </strong></ion-label>{{ cargo.dispositivoLegal }}</div>
+            <div class="ion-padding non-editable-background" slot="content"><ion-label><strong>Observações:
+                </strong></ion-label>{{ cargo.observacoes }}</div> -->
+          </ion-accordion>
+        </ion-accordion-group>
+      </ion-card-content>
+    </ion-card>
+    <ion-card color="light">
+      <ion-card-content>
+        <p> <ion-icon name="information-circle-outline"></ion-icon> Os dados cadastrais aqui apresentados são apenas
+          para mera conferência e não podem ser editados. Apenas os e-mails e telefones podem ser alterados. Quaisquer
+          incoerências nas demais informações devem ser imediatamente comunicadas ao RH para que sejam tomadas as
+          devidas providências.</p>
+      </ion-card-content>
+    </ion-card>
+  </ion-content>
+</div>

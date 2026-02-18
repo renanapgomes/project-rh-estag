@@ -1,0 +1,27 @@
+<ion-header>
+  <ion-toolbar color="success">
+    <ion-buttons slot="start">
+    </ion-buttons>
+    <ion-title class="ion-text-center">{{ titulo }}</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="closeModal()">
+        <ion-icon name="close"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+<ion-content>
+  <ion-item>
+    <ion-input labelPlacement="stacked" label="Semestre:" placeholder="Informe o semestre. Ex: 7" [(ngModel)]="semestre" name="semestre" type="text" required pattern="[0-9]+"></ion-input>
+    <ion-text color="danger" *ngIf="!semestreValido">Por favor, insira um semestre válido.</ion-text>
+  </ion-item>
+  <form (submit)="modoOperacao === 'salvar' ? salvarSituacao() : alterarSituacao()">
+    <ion-item>
+      <ion-label position="stacked">Selecione o Documento</ion-label>
+      <input type="file" (change)="selecionarArquivo()" accept=".pdf" #fileInput required>
+      <ion-text color="danger" *ngIf="!arquivoValido">Por favor, escolha um arquivo válido.</ion-text>
+    </ion-item>
+    <ion-button expand="full" type="submit" [disabled]="!arquivoValido">{{ modoOperacao === 'salvar' ? 'Salvar' : 'Alterar' }}</ion-button>
+  </form>
+</ion-content>
+

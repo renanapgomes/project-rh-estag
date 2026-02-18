@@ -1,0 +1,137 @@
+.toolbar-centered-title {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.toolbar-centered-title ion-title {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    font-weight: bold;
+    text-align: center;
+    font-size: 24px;
+    bottom: 14px;
+}
+
+ion-card-header {
+    position: relative;
+    font-weight: bold;
+    text-align: center;
+    font-size: 24px;
+}
+
+.header-text {
+    display: inline-block;
+    width: 100%;
+}
+
+.back-button {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    transform: translateY(-50%);
+    padding: 10px;
+}
+
+.interactive-icon:hover {
+    opacity: 0.7;
+    cursor: pointer;
+}
+
+ion-col {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    border: none;
+}
+
+ion-grid {
+    margin: 0;
+}
+
+@media (min-width: 768px) {
+    .mobile-view {
+        display: none;
+    }
+}
+
+@media (max-width: 767px) {
+    .desktop-view {
+        display: none;
+    }
+}
+
+ion-grid.grid-header-tabela-afastamento {
+    border: solid 1px #000;
+    background-color: #009632;
+    color: #fff;
+}
+
+ion-row.row-header-tabela-afastamento {
+    border: none;
+}
+
+.autocomplete-container-ionic {
+    position: relative; /* Essencial para que a lista de sugestões seja posicionada corretamente em relação ao input */
+    width: 100%; /* Garante que o contêiner ocupe a largura total disponível */
+  }
+  /* Estilos existentes do seu componente (se aplicável, ajuste os valores para combinar com seu tema Ionic) */
+  
+  .toolbar-centered-title {
+    --text-align: center; /* Centraliza o título na toolbar */
+  }
+  
+  .back-button {
+    display: flex;
+    align-items: center;
+    color: var(--ion-color-primary); /* ou a cor que você usa para ícones */
+    text-decoration: none;
+    font-size: 16px;
+  }
+  
+  .back-button ion-icon {
+    margin-right: 5px;
+    font-size: 24px;
+    color: var(--ion-color-primary);
+  }
+  
+  .header-text {
+    font-size: 20px;
+    font-weight: bold;
+    color: var(--ion-color-dark); /* ou a cor que você usa para títulos */
+    text-align: center;
+    flex-grow: 1; /* Para centralizar o texto se houver outros elementos no header */
+  }
+  
+  .interactive-icon {
+    font-size: 24px; /* Ajuste o tamanho do ícone */
+    color: var(--ion-color-dark); /* Cor do ícone */
+    padding: 5px;
+    border-radius: 50%; /* Torna o ícone circular */
+    transition: background-color 0.3s ease; /* Adiciona transição suave */
+  
+    &:active {
+      background-color: rgba(var(--ion-color-dark-rgb), 0.1); /* Um leve fundo ao clicar */
+    }
+  }
+  
+  /* Estilos para responsividade (mobile vs. desktop) */
+  .mobile-view {
+    display: block; /* Visível por padrão em telas menores */
+  }
+  .desktop-view {
+    display: none; /* Escondido por padrão em telas menores */
+  }
+  
+  @media (min-width: 768px) { /* A partir de 768px (tamanho de tablet/desktop) */
+    .mobile-view {
+      display: none; /* Esconde a visualização mobile */
+    }
+    .desktop-view {
+      display: block; /* Mostra a visualização desktop */
+    }
+  }
+
+  

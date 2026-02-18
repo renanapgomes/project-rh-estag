@@ -1,0 +1,77 @@
+.buttons-container {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    padding: 16px;  /* Adicionado para garantir espaço ao redor dos botões */
+}
+
+.button-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 16px;  /* Adicionado para garantir o mesmo espaçamento entre os botões */
+}
+
+.square-button {
+    width: 100px;
+    height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.button-title {
+    text-align: center;
+    margin-top: 8px;
+}
+
+.custom-icon-size {
+    font-size: 3rem;  /* ou qualquer outro valor desejado */
+}
+
+ion-card-header {
+    font-weight: bold;
+    text-align: center;
+    font-size: 24px; /* Ajuste o valor conforme a sua preferência */
+}
+
+.cards-row {
+    display: flex;
+    justify-content: space-around; /* Ou space-between, dependendo do espaçamento desejado */
+  }
+  
+  ion-card {
+    flex: 0 0 48%; /* Isso fará cada card ter menos de metade da largura do container, permitindo que dois caibam lado a lado com algum espaço entre eles */
+  }
+  
+  /* Para garantir responsividade, você pode querer que eles empilhem um sobre o outro em telas menores */
+  @media (max-width: 768px) {
+    .cards-row {
+      flex-direction: column;
+    }
+  
+    ion-card {
+      flex: 0 0 auto; /* Os cartões agora terão a largura total disponível em dispositivos menores */
+    }
+
+  }
+
+.usuario-info {
+  display: flex;
+  align-items: center;
+  margin-left: 16px;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 1;
+}
+
+.usuario-icon {
+  font-size: 20px;
+  margin-right: 8px;
+  color: white;
+}
+
+.usuario-label {
+  color: white;
+}

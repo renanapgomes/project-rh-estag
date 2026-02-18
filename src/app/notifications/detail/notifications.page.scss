@@ -1,0 +1,134 @@
+ion-content {
+  --background: #f9f9f9;
+}
+
+.content-wrapper {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+ion-card {
+  margin-bottom: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.info-text {
+  line-height: 1.6;
+  text-align: center;
+}
+
+.action-section,
+.view-section {
+  margin-top: 20px;
+}
+
+ion-grid {
+  margin-top: 15px;
+}
+
+.back-button {
+  --padding-start: 0;
+}
+
+.interactive-icon {
+  font-size: 24px;
+  color: #333;
+}
+
+ion-button {
+  --border-radius: 5px;
+  height: 50px;
+}
+
+.justificativa-textarea {
+  width: 100%; // Garante que ocupe toda a largura disponível
+  min-height: 100px; // Altura mínima para evitar colapso
+  resize: none; // Desativa redimensionamento manual
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  padding: 10px;
+}
+
+ion-textarea {
+  --background: #fff; // Fundo branco para contraste
+}
+
+ion-grid.grid-header-tabela-afastamento {
+    border: solid 1px #000;
+    background-color: #009632;
+    color: #fff;
+}
+
+ion-row.row-header-tabela-afastamento {
+    border: none;
+}
+
+ion-col {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    border: none;
+}
+
+ion-grid {
+    margin: 0;
+}
+
+@media (min-width: 768px) {
+    .mobile-view {
+        display: none;
+    }
+}
+
+@media (max-width: 767px) {
+    .desktop-view {
+        display: none;
+    }
+}
+
+ion-card-header {
+    position: relative;
+    font-weight: bold;
+    text-align: center;
+    font-size: 24px;
+}
+
+.header-text {
+    display: inline-block;
+    width: 100%;
+}
+
+.back-button {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    transform: translateY(-50%);
+    padding: 10px;
+}
+
+.interactive-icon:hover {
+    opacity: 0.7;
+    cursor: pointer;
+}
+
+ion-item {
+  --border-style: solid;
+  --border-width: 1px;
+  --border-color: #ccc;
+  --padding-start: 10px;
+  --padding-end: 10px;
+  cursor: pointer;
+
+  ion-label {
+    h2 {
+      font-weight: bold;
+      color: #333;
+    }
+    p {
+      color: #666;
+    }
+  }
+}

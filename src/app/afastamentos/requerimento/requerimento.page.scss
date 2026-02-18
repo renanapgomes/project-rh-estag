@@ -1,0 +1,81 @@
+.toolbar-centered-title ion-title {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font-weight: bold;
+  text-align: center;
+  font-size: 24px;
+  bottom: 14px;
+}
+
+div.direito-concedido-list {
+  width: 100%;
+  word-wrap: break-word;
+}
+
+.flex-layout {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+
+  @media(max-width: 576px) {
+    flex-direction: column;
+  }
+}
+
+.flex-item {
+  flex: 1;
+  margin: 8px;
+}
+
+.content-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.desktop-button {
+  display: block;
+}
+
+.mobile-fab {
+  display: flex;
+  display: none;
+  justify-content: flex-end;
+  align-items: center;
+  text-align: center;
+  transform: scale(0.5);
+}
+
+@media (max-width: 768px) {
+  .desktop-button {
+    display: none;
+  }
+
+  .mobile-fab {
+    display: flex;
+    height: auto;
+  }
+}
+
+@media (max-width: 600px) {
+  ion-breadcrumb {
+    font-size: clamp(12px, 0.5rem, 22px);
+    margin-right: 0;
+  }
+  ion-segment-button {
+    font-size: 12px;
+
+  }
+}
+
+.fab-container {
+  display: flex;
+  justify-content: flex-end;
+  position: fixed;
+  bottom: var(--ion-safe-area-bottom, 0);
+  right: var(--ion-safe-area-right, 0);
+}
+
+
+

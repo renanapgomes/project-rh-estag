@@ -1,0 +1,172 @@
+<div class="ion-page" id="main-content">
+    <app-header></app-header>
+
+  <ion-content>
+    <ion-card>
+      <ion-card-content class="ion-text-center">
+        <ion-breadcrumbs>
+          <ion-breadcrumb href="home">Home<ion-icon slot="separator"
+              name="arrow-forward-circle"></ion-icon></ion-breadcrumb>
+          <ion-breadcrumb href="afastamentos">Afastamentos<ion-icon slot="separator"
+              name="arrow-forward-circle"></ion-icon></ion-breadcrumb>
+          <ion-breadcrumb href="requerimento">Requerimento<ion-icon slot="separator"
+              name="arrow-forward-circle"></ion-icon></ion-breadcrumb>
+        </ion-breadcrumbs>
+      </ion-card-content>
+    </ion-card>
+
+    <ion-card color="light">
+      <ion-card-content>
+        <p class="ion-text-center">
+          <ion-icon name="information-circle-outline"></ion-icon>
+          A documentação necessária para os demais afastamentos deve ser enviada ao Departamento de Recursos Humanos
+          (DRH) para que possam processar o pedido.
+        </p>
+      </ion-card-content>
+    </ion-card>
+
+    <ion-segment color="success" [(ngModel)]="requerimento" (ngModelChange)="onModeChange($event, requerimento)">
+      <ion-segment-button value="ferias">Férias</ion-segment-button>
+      <ion-segment-button value="licencaProva">Licença Prova</ion-segment-button>
+      <ion-segment-button value="folgaEleitoral">Folga Eleitoral</ion-segment-button>
+    </ion-segment>
+
+    <ion-card>
+      <ion-card-content *ngIf="motivos.length > 0 && requerimento === 'ferias' && !isItemChecked">
+        <ion-label>Direitos Concedidos:</ion-label>
+        <ion-item color="success" *ngFor="let motivo of motivos">
+          <ion-checkbox slot="start" [checked]="motivoSelection[motivo.idMotivo!]"
+            (click)="handleCheckboxClick(motivo.idMotivo!, motivo.idDireito!)"></ion-checkbox>
+          <div class="direitos-concedido-list">
+            Direito concedido em: {{motivo.dataInicio | date: 'dd/MM/yyyy' }} Quantidade disponível:
+            {{motivo.quantidadeDiasDisponivel}}
+            dias
+          </div>
+        </ion-item>
+      </ion-card-content>
+
+      <ion-card-content *ngIf="isItemChecked && requerimento === 'ferias'">
+        <ion-label>Quantidade de dias disponíveis: {{ saldoDias }}</ion-label>
+        <ion-button expand="full" color="warning" (click)="mudarMotivo()">Mudar
+          direito</ion-button>
+      </ion-card-content>
+
+      <ion-card-content *ngIf="isItemChecked && requerimento === 'ferias'"
+        class="ion-align-items-start ion-justify-content-between flex-layout">
+        <ion-datetime (ionChange)="selecionaData()" presentation="date" [multiple]="true" [(ngModel)]="diasSelecionados"
+          class="flex-item" [min]="dataMinima" locale="pt-BR">
+        </ion-datetime>
+        <ion-item>
+          <ion-input [readonly]="true" label="Data início: " labelPlacement="stacked" placeholder="00/00/0000"
+            value="{{ dataInicio | date: 'dd/MM/yyyy'}}"></ion-input>
+        </ion-item>
+        <ion-item>
+          <ion-input [readonly]="true" label="Data fim: " labelPlacement="stacked" placeholder="00/00/0000"
+            value="{{ dataFim | date: 'dd/MM/yyyy'}}"></ion-input>
+        </ion-item>
+        <ion-textarea [(ngModel)]="argumentacao" label="Argumentação:" labelPlacement="floating" fill="outline"
+          placeholder="Informe a argumentação" class="flex-item" [counter]="true" maxlength="500"></ion-textarea>
+      </ion-card-content>
+
+      <ion-card-content *ngIf="requerimento === 'licencaProva'"
+        class="ion-align-items-start ion-justify-content-between flex-layout">
+        <ion-datetime presentation="date" (ionChange)="selecionaData()" [(ngModel)]="dataProva" [min]="dataMinima"
+          class="flex-item">
+        </ion-datetime>
+        <ion-item>
+          <ion-input [readonly]="true" label="Data da prova: " labelPlacement="stacked" placeholder="00/00/0000"
+            value="{{ dataInicio | date: 'dd/MM/yyyy'}}"></ion-input>
+        </ion-item>
+        <ion-textarea [(ngModel)]="argumentacao" label="Argumentação:" labelPlacement="floating" fill="outline"
+          placeholder="Informe a argumentação" class="flex-item" [counter]="true" maxlength="500"></ion-textarea>
+      </ion-card-content>
+
+      <ion-card-content *ngIf="requerimento === 'folgaEleitoral'"
+        class="ion-align-items-start ion-justify-content-between flex-layout">
+        <ion-datetime (ionChange)="selecionaData()" presentation="date" [multiple]="true" [(ngModel)]="diasSelecionados"
+          class="flex-item" [min]="dataMinima"></ion-datetime>
+        <ion-item>
+          <ion-input [readonly]="true" label="Data início: " labelPlacement="stacked" placeholder="00/00/0000"
+            value="{{ dataInicio | date: 'dd/MM/yyyy'}}"></ion-input>
+        </ion-item>
+        <ion-item>
+          <ion-input [readonly]="true" label="Data fim: " labelPlacement="stacked" placeholder="00/00/0000"
+            value="{{ dataFim | date: 'dd/MM/yyyy'}}"></ion-input>
+        </ion-item>
+        <ion-textarea [(ngModel)]="argumentacao" label="Argumentação:" labelPlacement="floating" fill="outline"
+          placeholder="Informe a argumentação" class="flex-item" [counter]="true" maxlength="500"></ion-textarea>
+      </ion-card-content>
+      <ion-card *ngIf="requerimento !== 'ferias'">
+        <ion-card-content>
+          <div class="content-container">
+            <ion-title class="ion-text-wrap"> Anexo<span *ngIf="requerimento === 'folgaEleitoral'">*</span>
+              <span *ngIf="requerimento === 'folgaEleitoral'">(Obrigatório)</span> </ion-title>
+            <ion-button [disabled]="documentoUpload" class="desktop-button" color="success"
+              (click)="adicionarAnexo()">Adicionar anexo</ion-button>
+            <ion-button [disabled]="!documentoUpload" class="desktop-button" color="danger"
+              (click)="removerAnexo()">Remover anexo</ion-button>
+            <ion-fab class="mobile-fab" vertical="center" horizontal="end" slot="fixed">
+              <div class="fab-container">
+                <ion-fab-button color="success" [disabled]="documentoUpload" (click)="adicionarAnexo()">
+                  <ion-icon name="add"></ion-icon>
+                </ion-fab-button>
+                <ion-fab-button color="danger" [disabled]="!documentoUpload" (click)="removerAnexo()">
+                  <ion-icon name="close"></ion-icon>
+                </ion-fab-button>
+              </div>
+            </ion-fab>
+          </div>
+        </ion-card-content>
+        <ion-card-content *ngIf="documentoUpload">
+          <div>
+            <ion-grid>
+              <ion-row>
+                <ion-col>
+                  <ion-item>
+                    <ion-label class="ion-text-wrap"><strong>Nome do Arquivo: </strong></ion-label>{{
+                    documentoUpload.nomeArquivo }}
+                  </ion-item>
+                </ion-col>
+                <ion-col>
+                  <ion-item>
+                    <ion-label class="ion-text-wrap"><strong>Tamanho do Arquivo: </strong></ion-label>
+                    {{ formatFileSize(documentoUpload.tamanhoArquivo) }}
+                  </ion-item>
+                </ion-col>
+              </ion-row>
+            </ion-grid>
+          </div>
+        </ion-card-content>
+      </ion-card>
+
+      <!-- <ion-card-content *ngIf="isItemChecked || requerimento !== 'ferias'">
+        <ion-button expand="full" color="success" (click)="enviarRequerimento()"
+          [disabled]="!dataInicio || (requerimento === 'folgaEleitoral' && documentoUpload?.arquivo === null)"
+          *ngIf="requerimento !== 'ferias'">
+          Enviar Requerimento
+        </ion-button>
+
+      </ion-card-content> -->
+
+      <ion-card-content *ngIf="requerimento === 'ferias' && isItemChecked">
+        <ion-button expand="full" color="success" (click)="enviarRequerimento()" [disabled]="!dataInicio">
+          Enviar Requerimento
+        </ion-button>
+      </ion-card-content>
+
+      <ion-card-content *ngIf="requerimento !== 'ferias'">
+        <ion-button expand="full" color="success" (click)="enviarRequerimento()"
+          [disabled]="!dataInicio || (requerimento === 'folgaEleitoral' && documentoUpload?.arquivo === null)">
+          Enviar Requerimento
+        </ion-button>
+      </ion-card-content>
+
+
+      <ion-card-content *ngIf="motivos.length === 0 && this.requerimento === 'ferias'" class="ion-text-center">
+        <ion-label>Não há qualquer direito de afastamento concedido do tipo férias.</ion-label>
+      </ion-card-content>
+
+    </ion-card>
+
+  </ion-content>
+</div>
